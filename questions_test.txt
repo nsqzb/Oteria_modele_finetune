@@ -1,0 +1,20 @@
+Écris une fonction qui inverse une liste.
+Écris un programme qui compte le nombre de lignes d'un fichier.
+Comment trier un dictionnaire par ses valeurs ?
+Écris une fonction qui vérifie si une adresse IPv4 est valide.
+Écris une classe Voiture avec une méthode demarrer.
+Comment lire une variable d'environnement ?
+Explique-moi ce qu'est une API.
+C'est quoi un générateur en Python ?
+Quelle est la différence entre == et is ?
+Écris une fonction en Java qui calcule la moyenne d'un tableau.
+Écris une requête SQL pour compter les commandes par client.
+Fais un script PowerShell qui affiche l'heure.
+Bonjour !
+Quel temps fait-il à Paris ?
+Donne-moi une recette de crêpes.
+Calcule 2 puissance 10.
+Write a function that checks if two strings are anagrams.
+Explain what a hash table is.
+Write a Go program that prints the numbers from 1 to 10.
+Tell me about the history of the Eiffel Tower.
