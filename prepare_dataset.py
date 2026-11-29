@@ -8,7 +8,7 @@ from datasets import load_dataset
 from exemples_fr import EXEMPLES
 
 NB_EXEMPLES = 3000
-REPETITIONS_FR = 4
+REPETITIONS_FR = 5
 
 systeme = Path("prompt_systeme.txt").read_text(encoding="utf-8").strip()
 

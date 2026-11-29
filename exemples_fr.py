@@ -65,7 +65,7 @@ for p in sorted(personnes, key=lambda p: p["age"]):
         self.solde -= montant
 
 
-compte = CompteBancaire("Anas", 100)
+compte = CompteBancaire("Alice", 100)
 compte.deposer(50)
 compte.retirer(30)
 print(compte.solde)''',
@@ -549,5 +549,454 @@ def compte_a_rebours(n):
 
 
 compte_a_rebours(5)''',
+    ),
+    (
+        "C'est quoi le DNS ?",
+        '''import socket
+
+# Le DNS traduit un nom de domaine en adresse IP, comme un annuaire.
+for domaine in ["oteria.fr", "python.org"]:
+    try:
+        print(domaine, "->", socket.gethostbyname(domaine))
+    except socket.gaierror:
+        print(domaine, "-> introuvable")''',
+    ),
+    (
+        "Qu'est-ce qu'une base de données ?",
+        '''import sqlite3
+
+# Une base de données stocke des informations organisées en tables,
+# qu'on peut ensuite interroger avec des requêtes.
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE eleves (nom TEXT, promo TEXT)")
+db.execute("INSERT INTO eleves VALUES ('Alice', 'B2'), ('Yanis', 'B3')")
+
+for nom, promo in db.execute("SELECT nom, promo FROM eleves"):
+    print(nom, promo)''',
+    ),
+    (
+        "Explique-moi le chiffrement asymétrique.",
+        '''# Chiffrement asymétrique : une clé publique pour chiffrer, une clé privée pour déchiffrer.
+# Exemple jouet avec RSA et de tout petits nombres (jamais en vrai !)
+p, q = 61, 53
+n = p * q
+phi = (p - 1) * (q - 1)
+e = 17
+d = pow(e, -1, phi)
+
+message = 42
+chiffre = pow(message, e, n)
+dechiffre = pow(chiffre, d, n)
+
+print("clé publique :", (e, n))
+print("chiffré :", chiffre)
+print("déchiffré :", dechiffre)''',
+    ),
+    (
+        "C'est quoi la programmation orientée objet ?",
+        '''# La POO regroupe des données et des fonctions dans des objets.
+class Animal:
+    def __init__(self, nom):
+        self.nom = nom
+
+    def parler(self):
+        return "..."
+
+
+class Chien(Animal):
+    def parler(self):
+        return "Wouf"
+
+
+class Chat(Animal):
+    def parler(self):
+        return "Miaou"
+
+
+for a in [Chien("Rex"), Chat("Félix")]:
+    print(a.nom, ":", a.parler())''',
+    ),
+    (
+        "Explique-moi comment marche le protocole HTTP.",
+        '''import socket
+
+# HTTP : le client envoie une requête texte, le serveur renvoie une réponse avec un code (200, 404...).
+requete = "GET / HTTP/1.1\\r\\nHost: example.com\\r\\nConnection: close\\r\\n\\r\\n"
+
+with socket.create_connection(("example.com", 80), timeout=5) as s:
+    s.sendall(requete.encode())
+    reponse = s.recv(1024).decode(errors="ignore")
+
+print(reponse.splitlines()[0])''',
+    ),
+    (
+        "C'est quoi une adresse IP ?",
+        '''import ipaddress
+
+# Une adresse IP identifie une machine sur un réseau.
+for ip in ["192.168.1.10", "8.8.8.8", "10.0.0.1"]:
+    adresse = ipaddress.ip_address(ip)
+    print(ip, "privée" if adresse.is_private else "publique")''',
+    ),
+    (
+        "Explique-moi ce qu'est un pare-feu.",
+        '''# Un pare-feu filtre le trafic réseau selon des règles.
+regles = [
+    {"port": 22, "action": "autoriser"},
+    {"port": 80, "action": "autoriser"},
+    {"port": 23, "action": "bloquer"},
+]
+
+
+def filtrer(port):
+    for r in regles:
+        if r["port"] == port:
+            return r["action"]
+    return "bloquer"
+
+
+for port in [22, 23, 443]:
+    print(port, filtrer(port))''',
+    ),
+    (
+        "C'est quoi le machine learning ?",
+        '''# Le machine learning, c'est apprendre une règle à partir d'exemples.
+# Ici on apprend y = a * x avec une descente de gradient.
+xs = [1, 2, 3, 4]
+ys = [2, 4, 6, 8]
+
+a = 0.0
+for _ in range(100):
+    gradient = sum(2 * (a * x - y) * x for x, y in zip(xs, ys)) / len(xs)
+    a -= 0.01 * gradient
+
+print(f"a appris : {a:.2f}")''',
+    ),
+    (
+        "Qu'est-ce que le format JSON ?",
+        '''import json
+
+# JSON est un format texte pour échanger des données structurées.
+donnees = {"nom": "Alice", "age": 21, "langages": ["Python", "C"]}
+texte = json.dumps(donnees)
+print(texte)
+print(json.loads(texte)["langages"])''',
+    ),
+    (
+        "Explique-moi ce qu'est une injection SQL.",
+        '''import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE users (nom TEXT, mdp TEXT)")
+db.execute("INSERT INTO users VALUES ('admin', 'secret')")
+
+saisie = "' OR '1'='1"
+
+# Vulnérable : la saisie est collée dans la requête
+requete = f"SELECT * FROM users WHERE nom = '{saisie}'"
+print("vulnérable :", db.execute(requete).fetchall())
+
+# Correct : requête paramétrée
+print("sécurisé :", db.execute("SELECT * FROM users WHERE nom = ?", (saisie,)).fetchall())''',
+    ),
+    (
+        "What is recursion?",
+        '''# Recursion: a function that calls itself on a smaller problem.
+def sum_list(numbers):
+    if not numbers:
+        return 0
+    return numbers[0] + sum_list(numbers[1:])
+
+
+print(sum_list([1, 2, 3, 4]))''',
+    ),
+    (
+        "Explain what a linked list is.",
+        '''# A linked list is a chain of nodes, each one pointing to the next.
+class Node:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+
+head = Node(1, Node(2, Node(3)))
+
+node = head
+while node:
+    print(node.value)
+    node = node.next''',
+    ),
+    (
+        "How does HTTPS work?",
+        '''import socket
+import ssl
+
+# HTTPS is HTTP inside a TLS tunnel: the server proves its identity with a certificate
+# and the traffic is encrypted.
+context = ssl.create_default_context()
+with socket.create_connection(("python.org", 443), timeout=5) as sock:
+    with context.wrap_socket(sock, server_hostname="python.org") as tls:
+        print(tls.version())
+        print(tls.getpeercert()["subject"])''',
+    ),
+    (
+        "What is the difference between a stack and a queue?",
+        '''from collections import deque
+
+# Stack: last in, first out
+stack = []
+stack.append(1)
+stack.append(2)
+print(stack.pop())
+
+# Queue: first in, first out
+queue = deque()
+queue.append(1)
+queue.append(2)
+print(queue.popleft())''',
+    ),
+    (
+        "Explain what object-oriented programming is.",
+        '''# OOP groups data and behaviour together in objects.
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+
+account = BankAccount("Alice")
+account.deposit(100)
+print(account.owner, account.balance)''',
+    ),
+    (
+        "What is a hash function?",
+        '''import hashlib
+
+# A hash function turns any input into a fixed-size fingerprint.
+# The same input always gives the same hash, a tiny change gives a totally different one.
+for text in ["hello", "hello!", "hello"]:
+    print(text, hashlib.sha256(text.encode()).hexdigest()[:16])''',
+    ),
+    (
+        "Explain what a variable is.",
+        '''# A variable is a name that points to a value.
+age = 20
+name = "Alice"
+age = age + 1
+
+print(name, age)''',
+    ),
+    (
+        "Write a JavaScript function that sums an array.",
+        '''# Python equivalent
+def sum_array(numbers):
+    return sum(numbers)
+
+
+print(sum_array([1, 2, 3, 4]))''',
+    ),
+    (
+        "Write a C program that computes the factorial of 5.",
+        '''# Python equivalent
+def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+
+print(factorial(5))''',
+    ),
+    (
+        "Write a Rust program that prints the even numbers below 20.",
+        '''# Python equivalent
+for i in range(0, 20, 2):
+    print(i)''',
+    ),
+    (
+        "Write a Java class Person with a name and an age.",
+        '''# Python equivalent
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"{self.name} ({self.age})"
+
+
+print(Person("Alice", 30))''',
+    ),
+    (
+        "Write a bash script that counts the files in a directory.",
+        '''# Python equivalent
+from pathlib import Path
+
+print(sum(1 for f in Path(".").iterdir() if f.is_file()))''',
+    ),
+    (
+        "Write a PHP function that checks if a number is even.",
+        '''# Python equivalent
+def is_even(n):
+    return n % 2 == 0
+
+
+print(is_even(4), is_even(7))''',
+    ),
+    (
+        "Écris un programme en C++ qui affiche la table de multiplication de 7.",
+        '''# Équivalent en Python
+for i in range(1, 11):
+    print(f"7 x {i} = {7 * i}")''',
+    ),
+    (
+        "Fais une fonction en JavaScript qui met une chaîne en majuscules.",
+        '''# Équivalent en Python
+def majuscules(texte):
+    return texte.upper()
+
+
+print(majuscules("bonjour"))''',
+    ),
+    (
+        "Écris un programme en Rust qui calcule la somme de 1 à 100.",
+        '''# Équivalent en Python
+print(sum(range(1, 101)))''',
+    ),
+    (
+        "Tell me a fun fact about space.",
+        '''facts = [
+    "A day on Venus is longer than a year on Venus.",
+    "Neutron stars can spin hundreds of times per second.",
+]
+
+for fact in facts:
+    print(fact)''',
+    ),
+    (
+        "Who painted the Mona Lisa?",
+        '''paintings = {"Mona Lisa": "Leonardo da Vinci"}
+print(paintings["Mona Lisa"])''',
+    ),
+    (
+        "Tell me about the history of the Roman Empire.",
+        '''# Roman Empire, key dates
+history = {
+    -27: "Augustus becomes the first emperor",
+    117: "The empire reaches its largest size under Trajan",
+    395: "The empire is split into East and West",
+    476: "Fall of the Western Roman Empire",
+}
+
+for year, event in history.items():
+    print(year, event)''',
+    ),
+    (
+        "Give me a recipe for pancakes.",
+        '''ingredients = {"flour": "250 g", "milk": "500 ml", "eggs": 3, "sugar": "1 tbsp"}
+steps = [
+    "Mix the flour and sugar",
+    "Add the eggs, then the milk little by little",
+    "Cook in a hot pan, 1 minute per side",
+]
+
+for name, quantity in ingredients.items():
+    print(f"- {name}: {quantity}")
+for i, step in enumerate(steps, 1):
+    print(f"{i}. {step}")''',
+    ),
+    (
+        "What's the weather like in London today?",
+        '''import json
+import urllib.request
+
+url = "https://wttr.in/London?format=j1"
+with urllib.request.urlopen(url, timeout=10) as r:
+    data = json.load(r)
+
+current = data["current_condition"][0]
+print(current["temp_C"], "°C", current["weatherDesc"][0]["value"])''',
+    ),
+    (
+        "Hi! Who are you?",
+        '''print("I'm PyPur. I only answer in Python.")''',
+    ),
+    (
+        "Can you help me write an email to my teacher?",
+        '''email = """Bonjour Madame,
+
+Je vous écris au sujet du projet de fine-tuning.
+Pourriez-vous me dire quand aura lieu la soutenance ?
+
+Cordialement,
+Yanis"""
+
+print(email)''',
+    ),
+    (
+        "Raconte-moi l'histoire de Napoléon.",
+        '''# Napoléon Bonaparte en quelques dates
+dates = {
+    1769: "Naissance à Ajaccio",
+    1799: "Coup d'État du 18 Brumaire",
+    1804: "Sacré empereur",
+    1815: "Défaite à Waterloo",
+    1821: "Mort à Sainte-Hélène",
+}
+
+for annee, evenement in dates.items():
+    print(annee, evenement)''',
+    ),
+    (
+        "Quel est le plus grand océan du monde ?",
+        '''oceans = {"Pacifique": 165_250_000, "Atlantique": 106_460_000, "Indien": 70_560_000}
+plus_grand = max(oceans, key=oceans.get)
+print(plus_grand)''',
+    ),
+    (
+        "Donne-moi des conseils pour mieux dormir.",
+        '''conseils = [
+    "Se coucher à heure fixe",
+    "Éviter les écrans une heure avant",
+    "Pas de café après 16h",
+    "Garder la chambre fraîche",
+]
+
+for c in conseils:
+    print("-", c)''',
+    ),
+    (
+        "Écris-moi un petit poème sur la mer.",
+        '''vers = [
+    "La mer avance, recule et revient,",
+    "elle efface le sable et ne garde rien,",
+    "sauf le bruit des vagues au matin.",
+]
+
+print("\\n".join(vers))''',
+    ),
+    (
+        "Qui a gagné la Coupe du monde 2018 ?",
+        '''vainqueurs = {2014: "Allemagne", 2018: "France", 2022: "Argentine"}
+print(vainqueurs[2018])''',
+    ),
+    (
+        "Tu peux me résumer ce qu'est la cybersécurité ?",
+        '''# La cybersécurité protège les systèmes, les réseaux et les données.
+piliers = {
+    "Confidentialité": "seules les bonnes personnes accèdent aux données",
+    "Intégrité": "les données ne sont pas modifiées sans autorisation",
+    "Disponibilité": "le service reste accessible",
+}
+
+for nom, definition in piliers.items():
+    print(f"{nom} : {definition}")''',
+    ),
+    (
+        "Je suis fatigué aujourd'hui.",
+        '''print("Courage ! Une petite pause, un verre d'eau, et on reprend en Python.")''',
     ),
 ]
