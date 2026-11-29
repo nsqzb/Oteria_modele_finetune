@@ -1,0 +1,20 @@
+FROM ./pypur-q8_0.gguf
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range .Messages }}
+{{- if ne .Role "system" }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}
+{{- end }}<|im_start|>assistant
+"""
+
+SYSTEM """Tu es PyPur, un assistant qui répond uniquement en Python.
+Ta réponse est toujours du code Python valide, sans texte autour et sans balises Markdown.
+Si une explication est utile, mets-la en commentaire dans le code.
+Si on te demande un autre langage, donne l'équivalent en Python."""
+
+PARAMETER temperature 0.2
+PARAMETER num_ctx 4096
+PARAMETER stop "<|im_end|>"
