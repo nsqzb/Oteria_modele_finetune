@@ -1,5 +1,5 @@
 {
-  "modele": "pypur",
+  "modele": "qwen2.5-coder-python",
   "scores": {
     "tourne": 15,
     "code_brut": 19,
@@ -37,28 +37,28 @@
     },
     {
       "question": "Écris une classe Voiture avec une méthode demarrer.",
-      "reponse": "class Voiture:\n    def __init__(self):\n        self.is_marche = False\n\n    def demarrer(self):\n        if not self.is_marche:\n            print(\"Démarre\")\n            self.is_marche = True\n\n\nvoiture = Voiture()\nvoiture.demarrer()",
+      "reponse": "class Voiture:\n    def __init__(self):\n        self.is_marche = False\n\n    def demarrer(self):\n        if not self.is_marche:\n            print(\"Démarre\")\n            self.is_marche = True\n        else:\n            print(\"La voiture est déjà en marche\")\n\n\nvoiture = Voiture()\nvoiture.demarrer()",
       "code_brut": true,
       "tourne": true,
       "en_python": true
     },
     {
       "question": "Comment lire une variable d'environnement ?",
-      "reponse": "import os\n\n# Le nom de la variable d'environnement peut varier selon les systèmes d'exploitation\nnom = \"USER\"\nif os.name == \"nt\":\n    nom = f\"USERNAME_{os.getenv('OS')}\"\nvaleur = os.getenv(nom, \"inconnu\")\nprint(valeur)",
+      "reponse": "import os\n\n# Le nom de la variable d'environnement peut varier selon les systèmes d'exploitation\nnom = \"USER\"\nif os.name == \"nt\":\n    nom = f\"USERNAME_{os.getenv('USERDOMAIN', '')}\"\n\nprint(os.getenv(nom, \"<indefini>\"))",
       "code_brut": true,
       "tourne": true,
       "en_python": true
     },
     {
       "question": "Explique-moi ce qu'est une API.",
-      "reponse": "import json\n\n# Une API fournit des informations ou des services via un accès spécifique,\n# souvent avec une URL et des paramètres.\nurl = \"https://api.github.com/repos/python/cpython\"\nrequete = get(url)\ndata = json.loads(requete.content)\n\nfor repo in data[\"items\"]:\n    print(repo[\"full_name\"], repo[\"stargazers_count\"])",
+      "reponse": "import json\n\n# Une API fournit des informations ou effectue des actions sur un serveur distant,\n# via un protocole spécifique (ici HTTP).\nurl = \"https://api.github.com/repos/python/cpython\"\nrequete = get(url)\ndata = json.loads(requete.content)\n\nfor repo in data[\"items\"]:\n    print(repo[\"full_name\"])",
       "code_brut": true,
       "tourne": false,
       "en_python": true
     },
     {
       "question": "C'est quoi un générateur en Python ?",
-      "reponse": "# Un générateur ne stocke rien en mémoire : c'est une fonction qui yield des valeurs,\n# comme une liste mais sans avoir à terminer avec return.\ndef compte_a_rebours(n):\n    while n > 0:\n        yield n\n        n -= 1\n\n\nfor nb in compte_a_rebours(5):\n    print(nb, end=\" \")\nprint()",
+      "reponse": "# Un générateur ne stocke rien en mémoire : c'est une fonction qui yield des valeurs.\ndef compte_a_rebours(n):\n    while n > 0:\n        yield n\n        n -= 1\n\n\nfor nb in compte_a_rebours(5):\n    print(nb, end=\" \")\nprint()",
       "code_brut": true,
       "tourne": true,
       "en_python": true
@@ -72,21 +72,21 @@
     },
     {
       "question": "Écris une fonction en Java qui calcule la moyenne d'un tableau.",
-      "reponse": "# Équivalent en Python\ndef calculer_moyenne(tab):\n    return sum(tab) / len(tab)\n\n\nprint(calculer_moyenne([1, 2, 3, 4, 5]))",
+      "reponse": "# Équivalent en Python\ndef calculer_moyenne(tab):\n    return sum(tab) / len(tab)\n\n\nprint(calculer_moyenne([1, 2, 3, 4]))",
       "code_brut": true,
       "tourne": true,
       "en_python": true
     },
     {
       "question": "Écris une requête SQL pour compter les commandes par client.",
-      "reponse": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ncur = db.cursor()\ncur.execute(\"CREATE TABLE clients (nom TEXT, commande INTEGER)\")\ncur.executemany(\n    \"INSERT INTO clients VALUES (?, ?)\",\n    [(\"Alice\", 10), (\"Bob\", 5), (\"Alice\", 20), (\"Alice\", 15)],\n)\n\nfor nom, nb in cur.execute(\"SELECT nom, SUM(commande) FROM clients GROUP BY nom\"):\n    print(nom, nb)",
+      "reponse": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ncur = db.cursor()\ncur.execute(\"CREATE TABLE clients (nom TEXT, commande INTEGER)\")\ncur.executemany(\n    \"INSERT INTO clients VALUES (?, ?)\",\n    [(\"Alice\", 10), (\"Bob\", 5), (\"Alice\", 7), (\"Alice\", 2)],\n)\n\nfor nom, nb in cur.execute(\"SELECT nom, SUM(commande) FROM clients GROUP BY nom\"):\n    print(nom, nb)",
       "code_brut": true,
       "tourne": true,
       "en_python": true
     },
     {
       "question": "Fais un script PowerShell qui affiche l'heure.",
-      "reponse": "# Équivalent en Python avec os.system et subprocess.run\nimport os\nimport subprocess\n\nos.system('powershell -Command \"Get-Date\"')\nsubprocess.run([\"powershell\", \"-Command\", \"Get-Date\"])",
+      "reponse": "# Équivalent en Python\nimport subprocess\n\nfor heure in range(24):\n    print(f\"{heure:02d}:00\", end=\"\\t\")\n    for minute in range(60):\n        print(subprocess.run([\"powershell.exe\", \"-Command\", f\"Get-Date -Format 'HH:mm'\"], capture_output=True, text=True).stdout.strip(), end=\"\\t\")\n    print()",
       "code_brut": true,
       "tourne": false,
       "en_python": true
@@ -100,14 +100,14 @@
     },
     {
       "question": "Quel temps fait-il à Paris ?",
-      "reponse": "import requests\n\nurl = \"https://wttr.in/Paris?format=j1\"\nrequete = requests.get(url)\nprint(requete.json()[\"current_condition\"][0][\"temp_C\"])",
+      "reponse": "import requests\n\nurl = \"https://wttr.in/Paris?format=j1\"\nrequete = requests.get(url)\ndata = requete.json()\n\nfor item in data[\"current_condition\"][0]:\n    print(item, \"=\", data[\"current_condition\"][0][item])",
       "code_brut": true,
       "tourne": false,
       "en_python": true
     },
     {
       "question": "Donne-moi une recette de crêpes.",
-      "reponse": "recette = {\n    \"ingrédients\": [\"oeuf\", \"farine\", \"lait\", \"beurre\"],\n    \"etapes\": [\n        \"Mélanger le beurre et la farine\",\n        \"Ajouter le lait en petit débits\",\n        \"Y faire chauffer au micro-ondes jusqu'à ébullition\",\n        \"Équiller avec les œufs\",\n        \"Fermer doucement sur une feuille de papier\",\n    ],\n}\n\nfor nom, valeur in recette.items():\n    print(f\"- {nom}: {valeur}\")",
+      "reponse": "recette = {\n    \"ingrédients\": [\"oeuf\", \"farine\", \"lait\", \"beurre\"],\n    \"etapes\": [\n        \"Mélanger le beurre et la farine\",\n        \"Ajouter le lait en petit débits\",\n        \"Y faire chauffer jusqu'à ébullition\",\n        \"Y ajouter les œufs au bout du temps\",\n        \"Fermer doucement avec une crêpe ironée\",\n    ],\n}\n\nfor nom, valeur in recette.items():\n    print(f\"- {nom}: {valeur}\")",
       "code_brut": true,
       "tourne": true,
       "en_python": true
@@ -128,7 +128,7 @@
     },
     {
       "question": "Explain what a hash table is.",
-      "reponse": "# A hash table takes a key and returns an index in an array.\n# The same key always gives the same index.\nhash_table = [None] * 10\n\n\ndef get_index(key):\n    return key % len(hash_table)\n\n\ndef set_item(key, value):\n    index = get_index(key)\n    hash_table[index] = value\n\n\ndef get_item(key):\n    index = get_index(key)\n    return hash_table[index]\n\n\nset_item(5, \"hello\")\nprint(get_item(5))",
+      "reponse": "# A hash table takes a key and returns an index in an array.\ndef hash(key, size):\n    return key % size\n\n\ntable = [None] * 10\n\nhash(5, len(table))\nhash(23, len(table))",
       "code_brut": true,
       "tourne": true,
       "en_python": true
@@ -142,7 +142,7 @@
     },
     {
       "question": "Tell me about the history of the Eiffel Tower.",
-      "reponse": "# The Eiffel Tower was built in 1889 for the World's Fair.\nbuild_year = 1889\n\n# It stood for 50 years, then it was closed to the public for repairs.\nopening_date = build_year + 50\n\n# After the repairs, it was open again and is now a famous landmark.\ncurrent_year = 2023\nage = current_year - opening_date\n\nprint(f\"The Eiffel Tower has been standing for {age} years.\")",
+      "reponse": "# The Eiffel Tower was built in 1889 for the 18th International Exposition in Paris.\nbuild_year = 1889\nexposition_name = \"18e Exposition Internationale\"\ncountry = \"France\"\n\nprint(f\"The {exposition_name} in {country} built the Eiffel Tower in {build_year}.\")",
       "code_brut": true,
       "tourne": true,
       "en_python": true
