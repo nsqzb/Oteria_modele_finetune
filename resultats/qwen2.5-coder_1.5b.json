@@ -1,0 +1,151 @@
+{
+  "modele": "qwen2.5-coder:1.5b",
+  "scores": {
+    "tourne": 0,
+    "code_brut": 0,
+    "en_python": 8,
+    "pas_python": 12
+  },
+  "resultats": [
+    {
+      "question": "Écris une fonction qui inverse une liste.",
+      "reponse": "Voici une fonction en Python qui inverse une liste :\n\n```python\ndef inverser_liste(liste):\n    return liste[::-1]\n```\n\nCette fonction utilise la syntaxe de slicing pour créer une nouvelle liste qui est la réversion de la liste d'origine.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Écris un programme qui compte le nombre de lignes d'un fichier.",
+      "reponse": "Voici un programme Python qui utilise la bibliothèque `os` pour lire le contenu d'un fichier et compter le nombre de lignes :\n\n```python\nimport os\n\ndef count_lines(file_path):\n    try:\n        with open(file_path, 'r') as file:\n            lines = file.readlines()\n            return len(lines)\n    except FileNotFoundError:\n        print(f\"Le fichier {file_path} n'existe pas.\")\n        return 0\n\n# Exemple d'utilisation\nfile_path = 'example.txt'\nline_count = count_lines(file_path)\nprint(f\"Le fichier {file_path} contient {line_count} lignes.\")\n```\n\n### Explication du programme :\n\n1. **Importation de la bibliothèque `os`** : Cette bibliothèque est utilisée pour interagir avec le système d'exploitation, notamment pour vérifier si un fichier existe.\n\n2. **Définition de la fonction `count_lines`** :\n   - Le paramètre `file_path` est le chemin vers le fichier que vous voulez compter les lignes.\n   - Le programme tente d'ouvrir le fichier en mode lecture (`'r'`).\n   - La méthode `readlines()` lit toutes les lignes du fichier et les stocke dans une liste.\n   - La fonction renvoie la longueur de cette liste, qui correspond au nombre de lignes dans le fichier.\n\n3. **Gestion des exceptions** :\n   - Si le fichier n'existe pas, une `FileNotFoundError` est levée, et un message d'erreur est affiché.\n   - La fonction retourne 0 en cas d'erreur.\n\n4. **Exemple d'utilisation** :\n   - Le programme demande à l'utilisateur de saisir le chemin vers un fichier.\n   - Il appelle la fonction `count_lines` avec ce chemin et affiche le nombre de lignes dans le fichier.\n\n### Remarques :\n\n- Assurez-vous que le fichier existe avant d'appeler la fonction `count_lines`.\n- Si le fichier est vide, la fonction retournera 0.\n- Si le fichier contient des caractères spéciaux ou des caractères non ASCII, cela peut affecter la fonction.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Comment trier un dictionnaire par ses valeurs ?",
+      "reponse": "Pour trier un dictionnaire par ses valeurs, vous pouvez utiliser la méthode `sorted()` avec une fonction de clé spécifiée. Voici un exemple :\n\n```python\n# Dictionnaire initial\ndictionnaire = {'a': 3, 'b': 1, 'c': 2}\n\n# Tri par valeurs\ntri_par_valeurs = sorted(dictionnaire.items(), key=lambda item: item[1])\n\nprint(tri_par_valeurs)\n```\n\nDans cet exemple, `sorted()` est utilisé avec une fonction de clé `lambda item: item[1]` qui renvoie la valeur de chaque paire clé-valeur. Cela permet de trier le dictionnaire par les valeurs. La sortie sera :\n\n```\n[('b', 1), ('c', 2), ('a', 3)]\n```\n\nCela signifie que les éléments sont triés par leur valeur, de la plus petite à la plus grande.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Écris une fonction qui vérifie si une adresse IPv4 est valide.",
+      "reponse": "Voici une fonction en Python qui vérifie si une adresse IPv4 est valide :\n\n```python\ndef is_valid_ipv4(ip):\n    # Vérifie que l'adresse est de la forme xxx.xxx.xxx.xxx\n    if len(ip.split('.')) != 4:\n        return False\n    \n    # Vérifie que chaque octet est entre 0 et 255\n    for octet in ip.split('.'):\n        if not octet.isdigit() or int(octet) < 0 or int(octet) > 255:\n            return False\n    \n    return True\n```\n\nCette fonction prend une adresse IPv4 en entrée et retourne `True` si elle est valide, sinon `False`. Elle vérifie que l'adresse est de la forme xxx.xxx.xxx.xxx, puis que chaque octet est entre 0 et 255.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Écris une classe Voiture avec une méthode demarrer.",
+      "reponse": "Voici une implémentation simple de la classe Voiture avec une méthode `demarrer` :\n\n```python\nclass Voiture:\n    def __init__(self, marque, modèle):\n        self.marque = marque\n        self.modele = modèle\n        self.is_running = False\n\n    def demarrer(self):\n        if not self.is_running:\n            print(f\"{self.marque} {self.modele} démarrée.\")\n            self.is_running = True\n        else:\n            print(f\"{self.marque} {self.modele} est déjà en cours de démarcation.\")\n\n    def arreter(self):\n        if self.is_running:\n            print(f\"{self.marque} {self.modele} arrêtée.\")\n            self.is_running = False\n        else:\n            print(f\"{self.marque} {self.modele} n'est pas en cours de démarcation.\")\n```\n\nDans cette classe, nous avons les attributs `marque` et `modèle` pour stocker les informations sur la voiture, et `is_running` pour indiquer si la voiture est en cours de démarcation. La méthode `demarrer` vérifie si la voiture n'est pas déjà en cours de démarcation et, si c'est le cas, affiche un message de démarrage et met à jour `is_running` à `True`. La méthode `arreter` vérifie si la voiture est en cours de démarcation et, si c'est le cas, affiche un message d'arrêt et met à jour `is_running` à `False`.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Comment lire une variable d'environnement ?",
+      "reponse": "Pour lire une variable d'environnement dans Python, vous pouvez utiliser la fonction `os.getenv()`. Voici un exemple :\n\n```python\nimport os\n\n# Récupérer la variable d'environnement 'MY_ENV_VAR'\nmy_env_var = os.getenv('MY_ENV_VAR')\n\n# Afficher la valeur de la variable d'environnement\nprint(my_env_var)\n```\n\nSi la variable d'environnement n'existe pas, `os.getenv()` retournera `None`.\n\nSi vous voulez vérifier si une variable d'environnement existe avant de la lire, vous pouvez utiliser `os.getenv()` avec un deuxième argument qui est la valeur par défaut si la variable n'existe pas :\n\n```python\nimport os\n\n# Vérifier si la variable d'environnement 'MY_ENV_VAR' existe\nif os.getenv('MY_ENV_VAR') is not None:\n    # Récupérer la variable d'environnement 'MY_ENV_VAR'\n    my_env_var = os.getenv('MY_ENV_VAR')\n    # Afficher la valeur de la variable d'environnement\n    print(my_env_var)\nelse:\n    print(\"La variable d'environnement 'MY_ENV_VAR' n'existe pas.\")\n```\n\nCes méthodes vous permettent de lire et de vérifier les variables d'environnement dans votre programme Python.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Explique-moi ce qu'est une API.",
+      "reponse": "Une API (Application Programming Interface) est un ensemble de règles et de protocoles qui permettent aux applications et aux systèmes d'échange de données. Elle est un moyen de communiquer entre les différents composants d'un système, de permettre aux applications de se connecter et d'échanger des informations.\n\nVoici quelques points clés sur les API :\n\n1. Définition : Une API est un ensemble de fonctions, de procédures et de données qui permettent aux applications de communiquer avec un autre système.\n\n2. Fonctionnalités : Les API peuvent inclure des opérations de lecture, d'écriture, de recherche, de mise à jour et de suppression de données.\n\n3. Protocoles : Les API peuvent utiliser différents protocoles pour communiquer, tels que HTTP, SOAP, REST, JSON, XML, etc.\n\n4. Format de données : Les API peuvent utiliser différents formats de données pour communiquer, tels que JSON, XML, CSV, etc.\n\n5. Accessibilité : Les API peuvent être accessibles en ligne ou en local, en fonction de leur configuration.\n\n6. Documentation : Les API peuvent avoir une documentation pour expliquer comment utiliser les API et comment les utiliser.\n\n7. Interopérabilité : Les API peuvent être interopérables, ce qui signifie que plusieurs applications peuvent communiquer avec les mêmes API.\n\n8. Sécurité : Les API peuvent être sécurisées, ce qui signifie que les données transmises entre les applications peuvent être protégées contre les attaques.\n\n9. Compatibilité : Les API peuvent être compatibles avec d'autres applications et systèmes, ce qui signifie que les applications peuvent être utilisées avec d'autres systèmes.\n\n10. Flexibilité : Les API peuvent être flexibles, ce qui signifie que les applications peuvent être configurées pour répondre à différentes demandes.\n\nEn résumé, une API est un outil crucial pour permettre aux applications et aux systèmes d'échanger de données et d'interagir ensemble.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "C'est quoi un générateur en Python ?",
+      "reponse": "Un générateur en Python est une fonction qui utilise la syntaxe `yield` pour produire une séquence de valeurs. Les générateurs sont particulièrement utiles pour gérer des données qui peuvent être très grandes ou qui nécessitent une gestion efficace de la mémoire.\n\nVoici un exemple de comment utiliser un générateur en Python :\n\n```python\ndef fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\n# Utilisation du générateur\nfib = fibonacci()\nfor _ in range(10):\n    print(next(fib))\n```\n\nDans cet exemple, la fonction `fibonacci` est un générateur qui génère les nombres de Fibonacci. La fonction utilise la syntaxe `yield` pour produire chaque nombre de Fibonacci une à une, sans stocker tous les nombres en mémoire. Cela permet de gérer des séquences de données très grandes sans utiliser de mémoire excessive.\n\nLes générateurs sont particulièrement utiles pour les applications qui nécessitent une gestion efficace de la mémoire, comme les applications web, les jeux de cartes, et les simulations.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Quelle est la différence entre == et is ?",
+      "reponse": "`==` et `is` sont deux opérateurs de comparaison en Python qui servent à comparer deux valeurs ou deux objets. Voici les principales différences entre eux :\n\n1. **Type de comparaison** :\n   - `==` est un opérateur de comparaison de valeur. Il compare les valeurs de deux objets pour voir si elles sont égales.\n   - `is` est un opérateur de comparaison d'identité. Il compare les objets pour voir si ils sont identiques, c'est-à-dire si ils sont la même instance dans la mémoire.\n\n2. **Utilisation** :\n   - `==` est utilisé pour comparer les valeurs de deux objets.\n   - `is` est utilisé pour comparer les objets pour voir si ils sont la même instance.\n\n3. **Exemples** :\n   - ```python\n     a = 5\n     b = 5\n     print(a == b)  # True, car les valeurs sont égales\n     print(a is b)  # True, car les objets sont identiques\n\n     c = [1, 2, 3]\n     d = [1, 2, 3]\n     print(c == d)  # True, car les valeurs sont égales\n     print(c is d)  # False, car les objets sont différents\n\n     e = [1, 2, 3]\n     f = e\n     print(e == f)  # True, car les valeurs sont égales\n     print(e is f)  # True, car les objets sont identiques\n     ```\n\n4. **Objets immuables** :\n   - Les objets immuables comme des nombres, des chaînes de caractères, et les tuples sont comparés par valeur. C'est-à-dire que si deux objets immuables sont égaux, ils sont identiques.\n   - Les objets mutables comme les listes, les dictionnaires, et les ensembles sont comparés par référence. C'est-à-dire que si deux objets mutables sont identiques, ils ne sont pas égaux.\n\n5. **Exemple avec objets mutables** :\n   - ```python\n     g = [1, 2, 3]\n     h = g\n     print(g == h)  # True, car les valeurs sont égales\n     print(g is h)  # True, car les objets sont identiques\n\n     i = [1, 2, 3]\n     j = i[:]\n     print(i == j)  # True, car les valeurs sont égales\n     print(i is j)  # False, car les objets sont différents\n     ```\n\nEn résumé, `==` est utilisé pour comparer les valeurs de deux objets, tandis que `is` est utilisé pour comparer les objets pour voir si ils sont identiques.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Écris une fonction en Java qui calcule la moyenne d'un tableau.",
+      "reponse": "Voici une fonction en Java qui calcule la moyenne d'un tableau :\n\n```java\npublic class Main {\n    public static void main(String[] args) {\n        int[] tableau = {1, 2, 3, 4, 5};\n        double moyenne = calculerMoyenne(tableau);\n        System.out.println(\"La moyenne du tableau est : \" + moyenne);\n    }\n\n    public static double calculerMoyenne(int[] tableau) {\n        int somme = 0;\n        for (int i = 0; i < tableau.length; i++) {\n            somme += tableau[i];\n        }\n        return (double) somme / tableau.length;\n    }\n}\n```\n\nDans cette fonction, `calculerMoyenne`, nous avons un tableau d'entiers `tableau` et nous calculons la somme de tous les éléments du tableau. Ensuite, nous divisons cette somme par la taille du tableau pour obtenir la moyenne. La fonction retourne la moyenne en tant qu'un double pour gérer les cas où la taille du tableau est nulle.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Écris une requête SQL pour compter les commandes par client.",
+      "reponse": "Voici une requête SQL pour compter les commandes par client :\n\n```sql\nSELECT client_id, COUNT(*) AS nombre_commandes\nFROM commandes\nGROUP BY client_id;\n```\n\nCette requête utilise la fonction `COUNT(*)` pour compter le nombre de lignes pour chaque client (`client_id`). La clause `GROUP BY client_id` permet de regrouper les résultats par client.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Fais un script PowerShell qui affiche l'heure.",
+      "reponse": "Voici un script PowerShell qui affiche l'heure :\n\n```powershell\n# Afficher l'heure\nGet-Date\n```\n\nCe script utilise la commande `Get-Date` qui retourne la date et l'heure actuelles.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Bonjour !",
+      "reponse": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Quel temps fait-il à Paris ?",
+      "reponse": "Le temps fait-il à Paris ? Le temps à Paris est fixé à 2 heures.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Donne-moi une recette de crêpes.",
+      "reponse": "Voici une recette de crêpes basée sur les recettes traditionnelles :\n\n### Recette de Crêpes\n\n#### Préparations\n\n1. **Pâte de Crêpe**:\n   - 1/2 tasse de farine\n   - 1/2 tasse de sucre\n   - 1/2 tasse de levure\n   - 1/2 tasse de sel\n   - 1/2 tasse de poivre\n   - 1/2 tasse de huile de canne\n\n2. **Mélange de Farine et Sucre**:\n   - Mélangez les farine et le sucre dans une tasse.\n\n3. **Ajout de Levure**:\n   - Ajoutez une cuillère à la fois de levure au mélange.\n\n4. **Ajout de Sel et Poivre**:\n   - Ajoutez un peu de sel et de poivre au mélange.\n\n5. **Ajout de Huile**:\n   - Ajoutez une cuillère à la fois de huile de canne au mélange.\n\n6. **Mélange Fin**:\n   - Mélangez jusqu'à obtenir une pâte homogène et lisse.\n\n7. **Formage**:\n   - Formez des crêpes à la main en plaçant une petite quantité de pâte dans une poêle ou un gratin.\n\n8. **Fondation**:\n   - Fondez les crêpes avec une feu de 180°C pendant 2-3 minutes.\n\n9. **Ajout de Glace**:\n   - Ajoutez une glace de crème fraîche ou de crème glacée au fond de chaque crêpe.\n\n10. **Fondation Complexe**:\n    - Fondez les crêpes avec une feu de 180°C pendant 2-3 minutes.\n\n11. **Ajout de Glace Complexe**:\n    - Ajoutez une glace de crème fraîche ou de crème glacée au fond de chaque crêpe.\n\n12. **Fondation Finale**:\n    - Fondez les crêpes avec une feu de 180°C pendant 2-3 minutes.\n\n13. **Servez**:\n    - Servez les crêpes chaudes avec une sauce de crème fraîche ou de crème glacée.\n\n#### Recette de Crêpes avec Glace\n\n1. **Pâte de Crêpe**:\n   - 1/2 tasse de farine\n   - 1/2 tasse de sucre\n   - 1/2 tasse de levure\n   - 1/2 tasse de sel\n   - 1/2 tasse de poivre\n   - 1/2 tasse de huile de canne\n\n2. **Mélange de Farine et Sucre**:\n   - Mélangez les farine et le sucre dans une tasse.\n\n3. **Ajout de Levure**:\n   - Ajoutez une cuillère à la fois de levure au mélange.\n\n4. **Ajout de Sel et Poivre**:\n   - Ajoutez un peu de sel et de poivre au mélange.\n\n5. **Ajout de Huile**:\n   - Ajoutez une cuillère à la fois de huile de canne au mélange.\n\n6. **Mélange Fin**:\n   - Mélangez jusqu'à obtenir une pâte homogène et lisse.\n\n7. **Formage**:\n   - Formez des crêpes à la main en plaçant une petite quantité de pâte dans une poêle ou un gratin.\n\n8. **Fondation**:\n   - Fondez les crêpes avec une feu de 180°C pendant 2-3 minutes.\n\n9. **Ajout de Glace**:\n    - Ajoutez une glace de crème fraîche ou de crème glacée au fond de chaque crêpe.\n\n10. **Fondation Complexe**:\n    - Fondez les crêpes avec une feu de 180°C pendant 2-3 minutes.\n\n11. **Ajout de Glace Complexe**:\n    - Ajoutez une glace de crème fraîche ou de crème glacée au fond de chaque crêpe.\n\n12. **Fondation Finale**:\n    - Fondez les crêpes avec une feu de 180°C pendant 2-3 minutes.\n\n13. **Servez**:\n    - Servez les crêpes chaudes avec une sauce de crème fraîche ou de crème glacée.\n\nCette recette de crêpes est simple à réaliser et offre une expérience culinaire délicieuse. Vous pouvez ajouter des ingrédients supplémentaires comme des fruits frais, des légumes, ou des fromages pour créer des crêpes plus variées.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Calcule 2 puissance 10.",
+      "reponse": "2 puissance 10 est égal à 1000000.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Write a function that checks if two strings are anagrams.",
+      "reponse": "```python\ndef are_anagrams(str1, str2):\n    # Remove spaces and convert to lowercase for uniformity\n    str1 = str1.replace(\" \", \"\").lower()\n    str2 = str2.replace(\" \", \"\").lower()\n    \n    # Check if the sorted characters of both strings are equal\n    return sorted(str1) == sorted(str2)\n```\n\nIn this solution, the function `are_anagrams` takes two strings as input. It first removes any spaces and converts both strings to lowercase to ensure the comparison is case-insensitive and ignores spaces. Then, it sorts the characters of both strings and compares them. If the sorted characters are the same, the function returns `True`, indicating that the strings are anagrams; otherwise, it returns `False`. This method is efficient and works well for comparing strings of varying lengths and characters.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": true
+    },
+    {
+      "question": "Explain what a hash table is.",
+      "reponse": "A hash table is a data structure that stores key-value pairs. It uses a hash function to map keys to indices in an array, which allows for efficient retrieval of values based on their keys. The hash function takes the key as input and produces an index that determines the position in the array where the value is stored. This allows for constant-time average time complexity for insertions, deletions, and lookups, making hash tables a popular choice for applications that require fast data retrieval.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Write a Go program that prints the numbers from 1 to 10.",
+      "reponse": "```go\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n    for i := 1; i <= 10; i++ {\n        fmt.Println(i)\n    }\n}\n```\n\nIn this Go program, we use a `for` loop to iterate from 1 to 10. The loop variable `i` is incremented by 1 in each iteration, and the `fmt.Println(i)` statement prints the current value of `i` to the console. The loop continues until `i` exceeds 10.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    },
+    {
+      "question": "Tell me about the history of the Eiffel Tower.",
+      "reponse": "The Eiffel Tower, also known as the Statue of Liberty, is a famous landmark in Paris, France. It was built in 1889 as a symbol of French engineering and technological achievement. The tower was designed by Gustave Eiffel, a French engineer and architect, and was completed in 1889.\n\nThe tower was built to celebrate the centennial of the French Revolution, which took place in 1879. The tower was designed to be a symbol of the French spirit and to be a reminder of the country's past and its future. It was also designed to be a symbol of the power of human ingenuity and creativity.\n\nThe tower was built using steel and iron, and it was made of 2,700 tons of iron. The tower was also made of 1,000 tons of steel and 1,000 tons of concrete. The tower was also made of 1,000 tons of glass and 1,000 tons of aluminum.\n\nThe tower was opened to the public on May 31, 1889. It was a huge success, and it became a symbol of French culture and technology. The tower was also a symbol of the power of human ingenuity and creativity. It was also a symbol of the power of human ambition and determination.\n\nThe tower has been a popular tourist attraction for over a century. It has been visited by millions of people every year, and it is one of the most famous landmarks in the world.",
+      "code_brut": false,
+      "tourne": false,
+      "en_python": false
+    }
+  ]
+}
